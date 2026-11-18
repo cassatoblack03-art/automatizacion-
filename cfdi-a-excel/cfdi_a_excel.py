@@ -309,6 +309,9 @@ def leer_cfdi(contenido: bytes, archivo: str) -> dict:
 
     if not factura["uuid"]:
         factura["obs"].append("Sin timbre fiscal (no tiene UUID)")
+    for llave, etiqueta in (("subtotal", "SubTotal"), ("total", "Total")):
+        if factura[llave] is None and factura["tipo_codigo"][:1] in ("I", "E", "N"):
+            factura["obs"].append(f"Falta el {etiqueta} en el XML (o no es un número)")
     subtotal, total = factura["subtotal"], factura["total"]
     if factura["tipo_codigo"][:1] in ("I", "E") and subtotal is not None and total is not None:
         calculado = (subtotal - (factura["descuento"] or CERO) + total_trasladados - total_retenidos
@@ -397,9 +400,12 @@ def _num_excel(valor):
         return None
     if isinstance(valor, (int, float)):
         return Decimal(str(valor))
-    texto = re.sub(r"[^0-9.\-]", "", str(valor))
+    texto = str(valor).strip()
+    negativo = texto.startswith("(") and texto.endswith(")")  # formato contable: (1,160.00)
+    texto = re.sub(r"[^0-9.\-]", "", texto)
     try:
-        return Decimal(texto) if texto else None
+        numero = Decimal(texto) if texto.strip("-.") else None
+        return -abs(numero) if negativo and numero is not None else numero
     except InvalidOperation:
         return None
 
@@ -525,7 +531,11 @@ def _diferencias(factura, registro, columnas):
         if campo not in columnas:
             continue
         en_excel, en_xml = _num_excel(registro.get(campo)), _monto_xml(factura, campo)
-        if en_excel is not None and en_xml is not None and abs(en_excel - en_xml) > TOLERANCIA:
+        if en_excel is None and en_xml is not None and en_xml != CERO:
+            diferencias.append(f"{etiqueta}: XML {en_xml:,.2f} / Excel (vacío)")
+        elif en_xml is None and en_excel is not None:
+            diferencias.append(f"{etiqueta}: XML (sin dato) / Excel {en_excel:,.2f}")
+        elif en_excel is not None and en_xml is not None and abs(en_excel - en_xml) > TOLERANCIA:
             diferencias.append(f"{etiqueta}: XML {en_xml:,.2f} / Excel {en_excel:,.2f} "
                                f"(dif. {en_xml - en_excel:,.2f})")
     return diferencias
@@ -546,7 +556,13 @@ def comparar(facturas: list, control: dict) -> list:
     # 1a pasada: por UUID, que es único
     notas = defaultdict(list)
     for factura in facturas:
-        indices = [i for i in por_uuid.get(_clave(factura["uuid"]), []) if i not in usados] if factura["uuid"] else []
+        todos = por_uuid.get(_clave(factura["uuid"]), []) if factura["uuid"] else []
+        indices = [i for i in todos if i not in usados]
+        if todos and not indices:
+            # Mismo UUID que otro XML ya emparejado: es un XML duplicado, no una factura nueva
+            pares[id(factura)] = todos[0]
+            notas[id(factura)].append(f"XML duplicado: este UUID ya se comparó con la fila {registros[todos[0]]['fila']}")
+            continue
         if indices:
             pares[id(factura)] = indices[0]
             usados.update(indices)
