@@ -77,3 +77,29 @@ estructura (requiere Python 3 y `openpyxl`):
 ```bash
 python generador/generar_pbip.py "BO_CMMF_viejo_a_nuevo_28oct.xlsx" .
 ```
+
+### Validación de los datos de entrada
+
+Antes de generar, el script revisa el Excel (`generador/validar_datos.py`). Si encuentra
+**errores** no genera nada y dice en qué renglón del Excel están; los **avisos** se muestran
+pero el reporte sí se genera. Para solo revisar un corte sin generar:
+
+```bash
+python generador/generar_pbip.py "BO_CMMF_viejo_a_nuevo_04nov.xlsx" --solo-validar
+```
+
+| Revisión | Tipo |
+|---|---|
+| Existen las hojas `Por linea SAP` y `Por CMMF`, con sus encabezados y todas las columnas que usa el modelo; sin encabezados repetidos | Error |
+| Celdas obligatorias llenas: CANAL, CODIGO 3A, OV, OC, LINEA, FECHA PEDIDO, DIAS, ESTADO OC, CMMF VIEJO/NUEVO, PZAS BO, PRECIO NETO, $ BO, QUE HACER | Error |
+| FECHA PEDIDO y FECHA CANCELACION OC son fechas reales de Excel (no texto) y están entre 2000 y 2100 | Error |
+| PZAS BO, PRECIO NETO, $ BO, DIAS, PZAS PICKING VIEJO y PZAS BO DEL NUEVO EN LA OV son números ≥ 0 (piezas, días y línea sin decimales) | Error |
+| Filas duplicadas exactas, o la misma OV + LÍNEA con datos distintos | Error |
+| Un CMMF viejo con dos CMMF nuevos distintos en `Por CMMF` | Error |
+| $ BO no cuadra con PZAS BO × PRECIO NETO (más de $1 de diferencia) | Aviso |
+| ESTADO OC o QUE HACER con un valor que el reporte no reconoce | Aviso |
+| Línea sin FECHA CANCELACION OC | Aviso |
+| La fecha de corte (FECHA PEDIDO + DIAS) no es la misma en todas las líneas | Aviso |
+| CMMF viejo repetido en `Por CMMF`, sin CMMF nuevo, o con BO pero ausente de la lista | Aviso |
+
+Las pruebas de las validaciones se corren con `python -m unittest test_validar_datos` dentro de `generador/`.

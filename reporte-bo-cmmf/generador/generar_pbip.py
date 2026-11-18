@@ -4,6 +4,10 @@
 
 Uso:
     python generar_pbip.py <archivo.xlsx> <carpeta_salida>
+    python generar_pbip.py <archivo.xlsx> --solo-validar
+
+Antes de generar, valida los datos de entrada (ver validar_datos.py). Si hay
+errores no genera nada y muestra en qué renglones del Excel están.
 
 El proyecto resultante trae los datos del corte embebidos (abre sin depender
 del Excel) y un parámetro `RutaExcel` para actualizarlo con un corte nuevo
@@ -21,6 +25,8 @@ import uuid
 import zlib
 
 import openpyxl
+
+from validar_datos import validar
 
 NOMBRE = "Reporte BO CMMF"
 NS = uuid.UUID("6f1c2b8e-3d4a-4c4e-9a51-0b8e2f7d9c11")
@@ -62,15 +68,19 @@ def hid(key):
 # ---------------------------------------------------------------------------
 
 def leer_hoja(ws, primera_columna):
+    """Devuelve (encabezados, filas, renglones): renglones es el número de fila en Excel."""
     filas = [[c.value for c in r] for r in ws.iter_rows()]
-    inicio = next(i for i, r in enumerate(filas) if str(r[0]).strip().upper() == primera_columna)
+    inicio = next((i for i, r in enumerate(filas) if r and str(r[0]).strip().upper() == primera_columna), None)
+    if inicio is None:
+        raise ValueError(f"La hoja '{ws.title}' no tiene la fila de encabezados que empieza con '{primera_columna}' en la columna A")
     encabezados = [str(h).strip() for h in filas[inicio] if h is not None]
-    datos = []
-    for r in filas[inicio + 1:]:
+    datos, renglones = [], []
+    for n, r in enumerate(filas[inicio + 1:], start=inicio + 2):
         if r[0] is None or str(r[0]).strip().upper() == "TOTAL":
             continue
         datos.append([valor_json(v) for v in r[:len(encabezados)]])
-    return encabezados, datos
+        renglones.append(n)
+    return encabezados, datos, renglones
 
 
 def valor_json(v):
@@ -1101,15 +1111,40 @@ def generar_reporte(raiz, paginas):
             escribir_json(os.path.join(d, "pages", p.id, "visuals", v["name"], "visual.json"), v)
 
 
-def main():
-    excel, salida = sys.argv[1], sys.argv[2]
+def leer_excel(excel):
+    """Lee las dos hojas del corte. Devuelve (lineas, cmmf) como (encabezados, filas, renglones)."""
     wb = openpyxl.load_workbook(excel, data_only=True)
-    fact_cols, fact_filas = leer_hoja(wb["Por linea SAP"], "CANAL")
-    dim_cols, dim_filas = leer_hoja(wb["Por CMMF"], "CMMF VIEJO")
+    hojas = []
+    for hoja, primera in (("Por linea SAP", "CANAL"), ("Por CMMF", "CMMF VIEJO")):
+        if hoja not in wb.sheetnames:
+            raise ValueError(f"El Excel no tiene la hoja '{hoja}' (hojas encontradas: {', '.join(wb.sheetnames)})")
+        hojas.append(leer_hoja(wb[hoja], primera))
+    return hojas
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    solo_validar = "--solo-validar" in sys.argv
+    if len(args) != (1 if solo_validar else 2):
+        sys.exit("Uso: python generar_pbip.py <archivo.xlsx> <carpeta_salida>\n"
+                 "     python generar_pbip.py <archivo.xlsx> --solo-validar")
+    excel = args[0]
+    try:
+        lineas, cmmf = leer_excel(excel)
+    except ValueError as e:
+        sys.exit(f"ERROR: {e}")
+
+    resultado = validar(lineas, cmmf)
+    print(resultado.reporte())
+    if not resultado.ok:
+        sys.exit("\nNo se generó el reporte: corrige los errores en el Excel y vuelve a correrlo.")
+    if solo_validar:
+        return
+
+    salida = args[1]
+    fact_cols, fact_filas, _ = lineas
+    dim_cols, dim_filas, _ = cmmf
     dim_cols, dim_filas = dim_cols[:6], [f[:6] for f in dim_filas]
-    faltantes = {a for a, _ in FACT_RENOMBRES} - set(fact_cols)
-    if faltantes:
-        sys.exit(f"Faltan columnas en 'Por linea SAP': {sorted(faltantes)}")
     for nombre in (f"{NOMBRE}.pbip", f"{NOMBRE}.Report", f"{NOMBRE}.SemanticModel"):
         ruta = os.path.join(salida, nombre)
         if os.path.isdir(ruta):
@@ -1118,7 +1153,7 @@ def main():
             os.remove(ruta)
     generar_modelo(salida, fact_cols, embebido(fact_filas), dim_cols, embebido(dim_filas))
     generar_reporte(salida, construir_paginas())
-    print(f"{len(fact_filas)} líneas de BO y {len(dim_filas)} CMMF escritos en {salida}")
+    print(f"\n{len(fact_filas)} líneas de BO y {len(dim_filas)} CMMF escritos en {salida}")
 
 
 if __name__ == "__main__":
