@@ -1,0 +1,310 @@
+{
+  "contrato": {
+    "obra": "Rehabilitación de fachadas — Programa de Arreglo de Fachadas (3 inmuebles, ejemplo)",
+    "numero_contrato": "[Por asignar]",
+    "contratista": "[Por definir]",
+    "monto_sin_iva": 125937.17,
+    "fecha_inicio": "2027-01-04",
+    "plazo_dias": 60,
+    "pct_anticipo": 0.3,
+    "anticipo_pagado_con_iva": true,
+    "pct_iva": 0.16,
+    "pct_5_al_millar": 0.005,
+    "pct_retencion_garantia": 0,
+    "otras_retenciones": []
+  },
+  "estimacion": {
+    "numero": 1,
+    "inicio": "2027-01-04",
+    "fin": "2027-01-31",
+    "es_final": false
+  },
+  "estimacion_anterior": {
+    "numero": 0,
+    "anticipo_amortizado": 0
+  },
+  "acumulado_anterior": {},
+  "catalogo": [
+    {
+      "clave": "PRE-01",
+      "descripcion": "Andamio tubular para trabajos en fachada, renta mensual. Incluye fletes, armado, desarmado, rodapiés, crucetas y retiro al término.",
+      "unidad": "m2-mes",
+      "cant_contrato": 417,
+      "pu": 99.28
+    },
+    {
+      "clave": "PRE-02",
+      "descripcion": "Protección de banquetas, vanos y mobiliario urbano con polietileno calibre 600 y cinta. Incluye retiro al término.",
+      "unidad": "m2",
+      "cant_contrato": 55.05,
+      "pu": 22.94
+    },
+    {
+      "clave": "PRE-03",
+      "descripcion": "Limpieza y retiro de escombro fuera de obra, carga a mano y acarreo en camión al tiro autorizado. Medido abundado.",
+      "unidad": "m3",
+      "cant_contrato": 2.82,
+      "pu": 517.68
+    },
+    {
+      "clave": "DEM-01",
+      "descripcion": "Retiro de aplanado dañado en muros de fachada, a mano, hasta descubrir el muro. Incluye limpieza de la superficie.",
+      "unidad": "m2",
+      "cant_contrato": 71.32,
+      "pu": 71.64
+    },
+    {
+      "clave": "DEM-02",
+      "descripcion": "Retiro de anuncios, cableado en desuso y elementos ajenos a la fachada. Incluye resane de anclajes.",
+      "unidad": "pza",
+      "cant_contrato": 9,
+      "pu": 404.04
+    },
+    {
+      "clave": "APL-01",
+      "descripcion": "Aplanado en muros con mortero cemento-cal-arena 1:2:8, 2 cm de espesor, acabado fino a plomo y regla.",
+      "unidad": "m2",
+      "cant_contrato": 71.32,
+      "pu": 322.44
+    },
+    {
+      "clave": "APL-02",
+      "descripcion": "Resane de grietas con apertura en 'V', malla de fibra de vidrio y mortero de reparación.",
+      "unidad": "ml",
+      "cant_contrato": 16.5,
+      "pu": 171.49
+    },
+    {
+      "clave": "PIN-01",
+      "descripcion": "Sellador vinílico 5x1 en muros de fachada, una mano.",
+      "unidad": "m2",
+      "cant_contrato": 177.18,
+      "pu": 43.75
+    },
+    {
+      "clave": "PIN-02",
+      "descripcion": "Pintura vinil-acrílica para exteriores, dos manos, en color de la paleta autorizada por el programa.",
+      "unidad": "m2",
+      "cant_contrato": 177.18,
+      "pu": 93.25
+    },
+    {
+      "clave": "PIN-03",
+      "descripcion": "Pintura de esmalte en herrería (protecciones, puertas y cortinas). Incluye limpieza con cepillo de alambre y primario anticorrosivo.",
+      "unidad": "m2",
+      "cant_contrato": 57.12,
+      "pu": 171.85
+    },
+    {
+      "clave": "CAN-01",
+      "descripcion": "Limpieza y sellado de cantera en marcos y cornisas con hidrofugante base silano.",
+      "unidad": "ml",
+      "cant_contrato": 72.7,
+      "pu": 112.89
+    },
+    {
+      "clave": "IMP-01",
+      "descripcion": "Impermeabilización de pretil con sistema acrílico de 3 años y malla de refuerzo.",
+      "unidad": "m2",
+      "cant_contrato": 22.02,
+      "pu": 224.62
+    }
+  ],
+  "generadores": {
+    "PRE-01": [
+      {
+        "ubicacion": "Inmueble 01 / Fachada principal",
+        "descripcion": "Andamio en fachada de 2 niveles (2 meses)",
+        "largo": 12.5,
+        "alto": 7.2,
+        "factor": 1.0,
+        "nota": "ejecutado 50.0% del renglón presupuestado (factor 2 x 0.5)"
+      },
+      {
+        "ubicacion": "Inmueble 03 / Fachada principal",
+        "descripcion": "Andamio en fachada de 2 niveles (2 meses)",
+        "largo": 15.8,
+        "alto": 7.5,
+        "factor": 1.0,
+        "nota": "ejecutado 50.0% del renglón presupuestado (factor 2 x 0.5)"
+      }
+    ],
+    "PRE-02": [
+      {
+        "ubicacion": "Inmueble 01 / Banqueta frente",
+        "descripcion": "Protección de banqueta",
+        "largo": 12.5,
+        "ancho": 1.5,
+        "factor": 1
+      },
+      {
+        "ubicacion": "Inmueble 02 / Banqueta frente",
+        "descripcion": "Protección de banqueta",
+        "largo": 8.4,
+        "ancho": 1.5,
+        "factor": 1
+      },
+      {
+        "ubicacion": "Inmueble 03 / Banqueta frente",
+        "descripcion": "Protección de banqueta",
+        "largo": 15.8,
+        "ancho": 1.5,
+        "factor": 1
+      }
+    ],
+    "PRE-03": [
+      {
+        "ubicacion": "Todos / Fachadas",
+        "descripcion": "Aplanado retirado (m2 de GEN_DEM-01) × espesor 2.5 cm × abundamiento 1.30",
+        "largo": 71.32,
+        "alto": 0.025,
+        "factor": 0.865087,
+        "nota": "ejecutado 66.5% del renglón presupuestado (factor 1.3 x 0.665451486259114)"
+      },
+      {
+        "ubicacion": "Todos / Fachadas",
+        "descripcion": "Anuncios, cableado y elementos retirados (estimado)",
+        "largo": 0.5,
+        "factor": 0.5,
+        "nota": "ejecutado 50.0% del renglón presupuestado (factor 1 x 0.5)"
+      }
+    ],
+    "DEM-01": [
+      {
+        "ubicacion": "Inmueble 01 / Fachada principal",
+        "descripcion": "Franja inferior dañada",
+        "largo": 12.5,
+        "alto": 3,
+        "factor": 1
+      },
+      {
+        "ubicacion": "Inmueble 01 / Fachada principal",
+        "descripcion": "Descuento: puertas 2.40 × 2.60",
+        "largo": 2.4,
+        "alto": 2.6,
+        "factor": -2
+      },
+      {
+        "ubicacion": "Inmueble 02 / Fachada principal",
+        "descripcion": "Fachada completa",
+        "largo": 8.4,
+        "alto": 4.1,
+        "factor": 1
+      },
+      {
+        "ubicacion": "Inmueble 02 / Fachada principal",
+        "descripcion": "Descuento: cortina 3.00 × 2.80",
+        "largo": 3,
+        "alto": 2.8,
+        "factor": -1
+      },
+      {
+        "ubicacion": "Inmueble 02 / Fachada principal",
+        "descripcion": "Descuento: ventanas 1.20 × 1.50",
+        "largo": 1.2,
+        "alto": 1.5,
+        "factor": -2
+      }
+    ],
+    "DEM-02": [
+      {
+        "ubicacion": "Inmueble 01 / Fachada principal",
+        "descripcion": "Anuncio luminoso y 2 tramos de cableado",
+        "factor": 3
+      },
+      {
+        "ubicacion": "Inmueble 02 / Fachada principal",
+        "descripcion": "Anuncio pintado sobre lámina y soporte",
+        "factor": 2
+      }
+    ],
+    "APL-01": [
+      {
+        "ubicacion": "Inmueble 01 / Fachada principal",
+        "descripcion": "Reposición en franja inferior",
+        "largo": 12.5,
+        "alto": 3,
+        "factor": 0.5,
+        "nota": "ejecutado 50.0% del renglón presupuestado (factor 1 x 0.5)"
+      },
+      {
+        "ubicacion": "Inmueble 01 / Fachada principal",
+        "descripcion": "Descuento: puertas 2.40 × 2.60",
+        "largo": 2.4,
+        "alto": 2.6,
+        "factor": -1.0,
+        "nota": "ejecutado 50.0% del renglón presupuestado (factor -2 x 0.5)"
+      },
+      {
+        "ubicacion": "Inmueble 02 / Fachada principal",
+        "descripcion": "Fachada completa",
+        "largo": 8.4,
+        "alto": 4.1,
+        "factor": 1
+      },
+      {
+        "ubicacion": "Inmueble 02 / Fachada principal",
+        "descripcion": "Descuento: cortina 3.00 × 2.80",
+        "largo": 3,
+        "alto": 2.8,
+        "factor": -1
+      },
+      {
+        "ubicacion": "Inmueble 02 / Fachada principal",
+        "descripcion": "Descuento: ventanas 1.20 × 1.50",
+        "largo": 1.2,
+        "alto": 1.5,
+        "factor": -2
+      }
+    ],
+    "APL-02": [
+      {
+        "ubicacion": "Inmueble 01 / Eje 1-2, nivel 1",
+        "descripcion": "Grieta diagonal",
+        "largo": 1.8,
+        "factor": 1
+      },
+      {
+        "ubicacion": "Inmueble 01 / Eje 2-3, nivel 1",
+        "descripcion": "Grieta vertical",
+        "largo": 2.4,
+        "factor": 1
+      },
+      {
+        "ubicacion": "Inmueble 01 / Eje 3, nivel 2",
+        "descripcion": "Grieta en cerramiento",
+        "largo": 0.9,
+        "factor": 1
+      },
+      {
+        "ubicacion": "Inmueble 01 / Eje 3-4, nivel 2",
+        "descripcion": "Grieta diagonal",
+        "largo": 3.1,
+        "factor": 1
+      }
+    ],
+    "PIN-01": [
+      {
+        "ubicacion": "Inmueble 02 / Fachada principal",
+        "descripcion": "Muro bruto 1 nivel",
+        "largo": 8.4,
+        "alto": 4.1,
+        "factor": 1
+      },
+      {
+        "ubicacion": "Inmueble 02 / Fachada principal",
+        "descripcion": "Descuento: cortina 3.00 × 2.80",
+        "largo": 3,
+        "alto": 2.8,
+        "factor": -1
+      },
+      {
+        "ubicacion": "Inmueble 02 / Fachada principal",
+        "descripcion": "Descuento: ventanas 1.20 × 1.50",
+        "largo": 1.2,
+        "alto": 1.5,
+        "factor": -2
+      }
+    ]
+  }
+}
