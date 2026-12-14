@@ -5,3 +5,4 @@
 *.ldb
 .venv/
 *.log
+__pycache__/
