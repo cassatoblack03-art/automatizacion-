@@ -1,0 +1,7 @@
+# Nunca subir las bases de datos a GitHub
+*.accdb
+*.mdb
+*.laccdb
+*.ldb
+.venv/
+*.log
