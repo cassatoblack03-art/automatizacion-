@@ -1,0 +1,26 @@
+{
+ "skill": "ac03dee0.249e9b28",
+ "harness": "1.1",
+ "name": "Ventas del día",
+ "prompt": "Make a Home Screen widget that [shows] my daily sales. Mejóralo y pásalo al español.",
+ "look": {
+  "level": 3,
+  "style": "Register display",
+  "idea": "How much you sold today, and what's left to goal",
+  "hero": "Today's total in pesos",
+  "archetype": "chart",
+  "palette": "deep sky with gold",
+  "type": "default, total 34"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

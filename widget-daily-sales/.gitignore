@@ -1,0 +1,6 @@
+# Salida del verificador del widget: se vuelve a generar en cada revisión
+*.svg
+index.html
+preview.json
+.rounds.json
+kept/
