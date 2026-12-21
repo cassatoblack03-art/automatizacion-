@@ -1,0 +1,12 @@
+# Nunca subir las bases de datos a GitHub
+*.accdb
+*.mdb
+*.laccdb
+*.ldb
+.venv/
+*.log
+__pycache__/
+# Lo que genera analizar_bases.py describe los datos: tampoco se sube
+informe_bases.md
+consultas/
+mis_consultas.sql
